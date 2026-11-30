@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Blog do Gabriel Lucio</title>
+    <!-- CSS do Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .foto-autor {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .categoria-item {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de navegacao -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="abrirSecao('inicio'); return false;">Blog do Gabriel Lucio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="nav-inicio" href="#" onclick="abrirSecao('inicio'); return false;">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-sobre" href="#" onclick="abrirSecao('sobre'); return false;">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="nav-novo" href="#" onclick="abrirSecao('novo'); return false;">Novo Post</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteudo principal -->
+    <main class="container">
+        <div class="row">
+            <!-- Coluna da esquerda (posts, leitura e formularios) -->
+            <div class="col-md-8">
+
+                <!-- Area da lista de postagens -->
+                <div id="area-lista">
+                    <div id="barra-filtro" class="alert alert-secondary d-flex justify-content-between align-items-center py-2 d-none">
+                        <span>Mostrando categoria: <strong id="nome-categoria-ativa">Todas</strong></span>
+                        <button type="button" class="btn btn-sm btn-outline-dark" onclick="filtrarPorCategoria('Todas')">Limpar filtro</button>
+                    </div>
+
+                    <div id="container-posts"></div>
+                </div>
+
+                <!-- Area para ler o texto completo de um post -->
+                <div id="area-leitura" class="d-none">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="card-title" id="leitura-titulo"></h2>
+                            <p class="text-muted small mb-3" id="leitura-meta"></p>
+                            <div id="leitura-texto"></div>
+                            <hr>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="abrirSecao('inicio')">Voltar para os posts</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area da aba Sobre -->
+                <div id="area-sobre" class="d-none">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="card-title">Sobre o Projeto</h2>
+                            <p class="card-text">
+                                Este blog foi desenvolvido como atividade prática da disciplina de Desenvolvimento Web utilizando HTML, CSS, JavaScript e o  Bootstrap 5.
+                            </p>
+                            <p class="card-text">
+                                O objetivo da página é reunir anotações de aula, dicas de programação, montagem de computadores e conceitos básicos de redes de forma simples e organizada.
+                            </p>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="abrirSecao('inicio')">Ir para as postagens</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area do formulario de Novo Post -->
+                <div id="area-novo" class="d-none">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h2 class="card-title mb-3">Publicar Novo Post</h2>
+                            <div id="aviso-form" class="alert alert-danger py-2 d-none">
+                                Por favor, preencha o título e o conteúdo da postagem.
+                            </div>
+                            <form id="form-post">
+                                <div class="mb-3">
+                                    <label for="input-titulo" class="form-label">Título da postagem</label>
+                                    <input type="text" class="form-control" id="input-titulo" placeholder="Ex: Resumo da aula de CSS">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="select-categoria" class="form-label">Categoria</label>
+                                    <select class="form-select" id="select-categoria">
+                                        <option value="Programação">Programação</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Redes">Redes</option>
+                                        <option value="Estudos">Estudos</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="input-conteudo" class="form-label">Texto completo</label>
+                                    <textarea class="form-control" id="input-conteudo" rows="6" placeholder="Digite o texto do artigo aqui..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success">Publicar Post</button>
+                                <button type="button" class="btn btn-outline-secondary ms-2" onclick="abrirSecao('inicio')">Cancelar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Barra lateral -->
+            <div class="col-md-4">
+                <!-- Card Sobre o Autor -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        Sobre o Autor
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="https://placehold.co/100x100/6c757d/ffffff?text=GS" alt="Foto de Gabriel Lucio" class="rounded-circle foto-autor mb-2">
+                        <h5 class="card-title mb-1">Gabriel Lucio</h5>
+                        <p class="text-muted small mb-2">Estudante de Técnico em Informática</p>
+                        <p class="card-text small">
+                            Gosto de aprender sobre criação de sites, lógica de programação e manutenção de micros. Uso este espaço para guardar meus resumos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Categorias -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        Categorias
+                    </div>
+                    <ul class="list-group list-group-flush" id="lista-categorias">
+                        <li class="list-group-item d-flex justify-content-between align-items-center categoria-item active" data-cat="Todas" onclick="filtrarPorCategoria('Todas')">
+                            Todas as postagens
+                            <span class="badge bg-secondary rounded-pill" id="cont-Todas">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center categoria-item" data-cat="Programação" onclick="filtrarPorCategoria('Programação')">
+                            Programação
+                            <span class="badge bg-primary rounded-pill" id="cont-Programação">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center categoria-item" data-cat="Hardware" onclick="filtrarPorCategoria('Hardware')">
+                            Hardware
+                            <span class="badge bg-primary rounded-pill" id="cont-Hardware">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center categoria-item" data-cat="Redes" onclick="filtrarPorCategoria('Redes')">
+                            Redes
+                            <span class="badge bg-primary rounded-pill" id="cont-Redes">0</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center categoria-item" data-cat="Estudos" onclick="filtrarPorCategoria('Estudos')">
+                            Estudos
+                            <span class="badge bg-primary rounded-pill" id="cont-Estudos">0</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodape -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0 small">Meu Blog de Tecnologia &copy; 2026 - Desenvolvido por Gabriel Silva</p>
+        </div>
+    </footer>
+
+    <!-- Script do Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        
+        const postsIniciais = [
+            {
+                id: 1,
+                titulo: "Introdução ao sistema de Grid do Bootstrap 5",
+                categoria: "Programação",
+                data: "20/11/2026",
+                resumo: "Entenda como funciona a divisão de 12 colunas com container, row e col-md para deixar o site adaptado tanto no computador quanto no celular.",
+                conteudo: "Entenda como funciona a divisão de 12 colunas com container, row e col-md para deixar o site adaptado tanto no computador quanto no celular.\n\nNas aulas de front-end, vimos que criar layouts responsivos usando apenas CSS puro exige várias media queries. Com o Bootstrap 5, basta usar uma div com a classe row e dividir o espaço interno somando 12 partes, como col-md-8 para o conteúdo principal e col-md-4 para a barra lateral.\n\nQuando a tela fica pequena (como em smartphones), as colunas empilham automaticamente uma embaixo da outra."
+            },
+            {
+                id: 2,
+                titulo: "Diferença entre memória RAM e armazenamento SSD",
+                categoria: "Hardware",
+                data: "15/11/2026",
+                resumo: "Resumo da aula de arquitetura de computadores explicando o papel da memória volátil durante a execução de programas e do armazenamento permanente.",
+                conteudo: "Resumo da aula de arquitetura de computadores explicando o papel da memória volátil durante a execução de programas e do armazenamento permanente.\n\nA memória RAM guarda temporariamente os dados dos programas que estão abertos no momento para que o processador acesse tudo muito rápido. Assim que o computador é desligado, o conteúdo da RAM é apagado.\n\nJá o SSD guarda o sistema operacional, fotos e documentos de forma permanente, mantendo os arquivos salvos mesmo sem energia elétrica."
+            },
+            {
+                id: 3,
+                titulo: "O que são endereços IP e máscara de sub-rede",
+                categoria: "Redes",
+                data: "09/11/2026",
+                resumo: "Anotações básicas sobre como os dispositivos se identificam em uma rede local e como o roteador distribui os endereços via DHCP.",
+                conteudo: "Anotações básicas sobre como os dispositivos se identificam em uma rede local e como o roteador distribui os endereços via DHCP.\n\nTodo aparelho conectado a uma rede precisa de um endereço IP para enviar e receber pacotes de dados corretamente. Em redes domésticas e laboratórios escolares, costumamos usar faixas privadas como 192.168.0.x.\n\nA máscara de sub-rede (geralmente 255.255.255.0) serve para separar qual parte do número identifica a rede e qual parte identifica o computador específico."
+            }
+        ];
+
+        
+        let listaPosts = [];
+        try {
+            const salvos = localStorage.getItem("blog_tecnologia_posts");
+            if (salvos) {
+                listaPosts = JSON.parse(salvos);
+            } else {
+                listaPosts = postsIniciais;
+            }
+        } catch (erro) {
+            listaPosts = postsIniciais;
+        }
+
+        let categoriaAtual = "Todas";
+
+        
+        function atualizarContadores() {
+            const categorias = ["Programação", "Hardware", "Redes", "Estudos"];
+            document.getElementById("cont-Todas").textContent = listaPosts.length;
+
+            categorias.forEach(function(cat) {
+                const total = listaPosts.filter(function(p) {
+                    return p.categoria === cat;
+                }).length;
+                const badge = document.getElementById("cont-" + cat);
+                if (badge) {
+                    badge.textContent = total;
+                }
+            });
+        }
+
+      
+        function renderizarPosts() {
+            const container = document.getElementById("container-posts");
+            container.innerHTML = "";
+
+            const filtrados = categoriaAtual === "Todas"
+                ? listaPosts
+                : listaPosts.filter(function(p) { return p.categoria === categoriaAtual; });
+
+            if (filtrados.length === 0) {
+                container.innerHTML = '<div class="alert alert-light border">Nenhuma postagem encontrada nesta categoria.</div>';
+                return;
+            }
+
+            filtrados.forEach(function(post) {
+                const card = document.createElement("div");
+                card.className = "card mb-4";
+
+                card.innerHTML = `
+                    <div class="card-body">
+                        <h3 class="card-title h5">${escaparHtml(post.titulo)}</h3>
+                        <p class="text-muted small mb-2">
+                            Publicado em ${escaparHtml(post.data)} &bull; <span class="badge bg-secondary">${escaparHtml(post.categoria)}</span>
+                        </p>
+                        <p class="card-text">${escaparHtml(post.resumo)}</p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="lerPost(${post.id})">Ler mais</button>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+      
+        function lerPost(id) {
+            const post = listaPosts.find(function(p) { return p.id === id; });
+            if (!post) return;
+
+            document.getElementById("leitura-titulo").textContent = post.titulo;
+            document.getElementById("leitura-meta").innerHTML =
+                `Publicado em ${escaparHtml(post.data)} &bull; <span class="badge bg-secondary">${escaparHtml(post.categoria)}</span>`;
+
+            const divTexto = document.getElementById("leitura-texto");
+            divTexto.innerHTML = "";
+
+            const paragrafos = post.conteudo.split("\n");
+            paragrafos.forEach(function(linha) {
+                if (linha.trim() !== "") {
+                    const p = document.createElement("p");
+                    p.textContent = linha;
+                    divTexto.appendChild(p);
+                }
+            });
+
+            esconderTodasAreas();
+            document.getElementById("area-leitura").classList.remove("d-none");
+            window.scrollTo(0, 0);
+        }
+
+    
+        function filtrarPorCategoria(categoria) {
+            categoriaAtual = categoria;
+
+          
+            const itens = document.querySelectorAll("#lista-categorias .categoria-item");
+            itens.forEach(function(item) {
+                if (item.getAttribute("data-cat") === categoria) {
+                    item.classList.add("active");
+                } else {
+                    item.classList.remove("active");
+                }
+            });
+
+      
+            const barraFiltro = document.getElementById("barra-filtro");
+            if (categoria === "Todas") {
+                barraFiltro.classList.add("d-none");
+            } else {
+                document.getElementById("nome-categoria-ativa").textContent = categoria;
+                barraFiltro.classList.remove("d-none");
+            }
+
+            abrirSecao("inicio");
+            renderizarPosts();
+        }
+
+        
+        function abrirSecao(secao) {
+            esconderTodasAreas();
+
+            
+            document.getElementById("nav-inicio").classList.remove("active");
+            document.getElementById("nav-sobre").classList.remove("active");
+            document.getElementById("nav-novo").classList.remove("active");
+
+            if (secao === "inicio") {
+                document.getElementById("area-lista").classList.remove("d-none");
+                document.getElementById("nav-inicio").classList.add("active");
+            } else if (secao === "sobre") {
+                document.getElementById("area-sobre").classList.remove("d-none");
+                document.getElementById("nav-sobre").classList.add("active");
+            } else if (secao === "novo") {
+                document.getElementById("aviso-form").classList.add("d-none");
+                document.getElementById("area-novo").classList.remove("d-none");
+                document.getElementById("nav-novo").classList.add("active");
+            }
+        }
+
+        function esconderTodasAreas() {
+            document.getElementById("area-lista").classList.add("d-none");
+            document.getElementById("area-leitura").classList.add("d-none");
+            document.getElementById("area-sobre").classList.add("d-none");
+            document.getElementById("area-novo").classList.add("d-none");
+        }
+
+        
+        document.getElementById("form-post").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const titulo = document.getElementById("input-titulo").value.trim();
+            const categoria = document.getElementById("select-categoria").value;
+            const conteudo = document.getElementById("input-conteudo").value.trim();
+            const aviso = document.getElementById("aviso-form");
+
+            if (titulo === "" || conteudo === "") {
+                aviso.classList.remove("d-none");
+                return;
+            }
+
+            aviso.classList.add("d-none");
+
+            
+            const agora = new Date();
+            const dia = String(agora.getDate()).padStart(2, "0");
+            const mes = String(agora.getMonth() + 1).padStart(2, "0");
+            const ano = agora.getFullYear();
+            const dataFormatada = dia + "/" + mes + "/" + ano;
+
+            
+            const primeiraLinha = conteudo.split("\n")[0];
+            const resumo = primeiraLinha.length > 150
+                ? primeiraLinha.substring(0, 150) + "..."
+                : primeiraLinha;
+
+            const novoPost = {
+                id: Date.now(),
+                titulo: titulo,
+                categoria: categoria,
+                data: dataFormatada,
+                resumo: resumo,
+                conteudo: conteudo
+            };
+
+            listaPosts.unshift(novoPost);
+
+            try {
+                localStorage.setItem("blog_tecnologia_posts", JSON.stringify(listaPosts));
+            } catch (erro) {
+              
+            }
+
+            document.getElementById("form-post").reset();
+            atualizarContadores();
+            filtrarPorCategoria("Todas");
+        });
+
+        
+        function escaparHtml(texto) {
+            const div = document.createElement("div");
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        
+        atualizarContadores();
+        renderizarPosts();
+    </script>
+</body>
+</html>
